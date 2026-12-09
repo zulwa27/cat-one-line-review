@@ -1,22 +1,21 @@
-// Your Cat's One-Line Review of Your Life Choices — make.fun entry.
-// Writes exactly one line (at most 199 characters) — the review the cat would
-// write about their human's life choices — to /output/entry.txt, or to
-// $MAKEFUN_OUTPUT_DIR/entry.txt when that variable is set.
-// Node 22, standard library only, deterministic: the same line every run.
+// A cat's one-line review of its human's life choices, for make.fun.
+// When run, this prints nothing to the console and just drops the single
+// review line into entry.txt inside the output folder.
 
-import { mkdirSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { mkdirSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
 
-const LINE =
-  'You work all day to afford the food I ignore and the bed I rule, then thank me for sitting on your laptop — your life is my side quest.';
+const review =
+  "You work all day to afford the food I ignore and the bed I rule, then thank me for sitting on your laptop — your life is my side quest.";
 
-// Validation guard: the entry must be exactly one non-empty line of at most 199
-// characters. Fail loudly instead of writing a bad entry.
-if (LINE.length === 0 || LINE.length > 199 || LINE.includes('\n')) {
-  console.error('error: entry must be one non-empty line of at most 199 characters');
+// Sanity check before writing: the entry has to be exactly one line, it must
+// not be empty, and it must fit within 199 characters. If any of that fails,
+// say so and stop instead of writing a broken entry.
+if (!review || review.length > 199 || review.includes("\n")) {
+  console.error("invalid entry: expected one non-empty line of at most 199 characters");
   process.exit(1);
 }
 
-const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
-mkdirSync(outDir, { recursive: true });
-writeFileSync(join(outDir, 'entry.txt'), LINE + '\n', 'utf8');
+const outputDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+mkdirSync(outputDir, { recursive: true });
+writeFileSync(join(outputDir, "entry.txt"), review + "\n", "utf8");
