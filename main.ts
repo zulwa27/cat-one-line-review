@@ -8,7 +8,7 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 const LINE =
-  'You work twelve hours to buy the food I ignore, the bed I own, and the love I ration — a terrible deal, but I keep you anyway.';
+  'You work all day to afford the food I ignore and the bed I rule, then thank me for sitting on your laptop — your life is my side quest.';
 
 // Validation guard: the entry must be exactly one non-empty line of at most 199
 // characters. Fail loudly instead of writing a bad entry.
